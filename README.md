@@ -1,2 +1,42 @@
-# champion-desk-clock
-Champion desk clock app for old Android phone: clock, calendar, timer, PC music remote
+# Champion 桌上時鐘
+
+把舊手機變成桌上時鐘：大時鐘、下一個行程、計時器（到時震動），還能遙控電腦音樂。黑金風、直式一頁看完。
+
+## 下載安裝（手機）
+
+1. 到 [Releases](../../releases) 下載最新版 `ChampionDeskClock-v2.0.0.apk`。
+2. 點 APK 安裝；跳出「不允許安裝未知應用程式」→ 設定 → 允許這次安裝。
+3. 第一次打開：選擇你的 Google 帳號 → 允許讀取行事曆，主畫面就會顯示下一個行程。
+   - 手機需先在系統設定登入該 Google 帳號，並開啟行事曆同步。
+   - 行程只在手機本機讀取顯示，不上傳任何伺服器。
+4. 安裝教學隨時可看：主畫面左上角「?」。
+
+## 音樂遙控（手機控制電腦音樂）
+
+1. 手機裝 **Tailscale**，登入並保持連線。
+2. 電腦到 [tailscale.com](https://tailscale.com) 下載 Windows 版，登入**同一個**帳號。
+3. 電腦下載 Release 附的 `music-remote-pc.pyw`（需先安裝 [Python](https://www.python.org/downloads/)），雙擊執行；Windows 防火牆跳出時點「允許存取」。
+4. App 點「修改 IP」，填電腦的 Tailscale IP（100 開頭），按播放鍵測試，顯示「已送出 ✓」就成功。
+5. 開機自動啟動（可選）：電腦按 `Win+R` 輸入 `shell:startup`，把 `music-remote-pc.pyw` 拖進去。
+
+> 用 Tailscale 是因為咖啡廳、學校等公用 Wi-Fi 會隔離裝置，同一個 Wi-Fi 也連不到；Tailscale 的 100 開頭 IP 固定不變，在外面也能遙控家裡電腦。
+
+## 功能
+
+- **大時鐘**：日期星期，一頁看完，依螢幕高度自動縮放（長短螢幕都合）。
+- **下一個行程**：顯示選定 Google 帳號的下一個行程，「所有」看今天全部。
+- **計時器**：點圓圈設定時分秒，左右快捷 1/5/10/15/30/60 分；到時只震動不發聲，震動中點圓圈停止。
+- **螢幕常亮**：右上角太陽切換，適合插電放桌上（請放通風處，電池膨脹就不要長時間插電）。
+- **音樂遙控**：播放/暫停、上下首、音量、靜音。
+
+## 隱私
+
+- 不收集、不上傳任何資料；沒有分析、廣告或第三方追蹤。
+- 行事曆只在本機讀取顯示；帳號選擇用 Android 系統帳號選擇器，App 不接觸你的密碼。
+- 音樂遙控只連到你自己填的電腦 IP，傳送播放控制指令。
+- 設定（帳號、IP、計時）只存在手機本機。
+
+## 系統需求
+
+- Android 8.0（API 26）以上。
+- 音樂遙控需 Windows 電腦 + Python + Tailscale（手機與電腦同帳號）。
