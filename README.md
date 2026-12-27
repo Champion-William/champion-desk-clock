@@ -40,3 +40,12 @@
 
 - Android 8.0（API 26）以上。
 - 音樂遙控需 Windows 電腦 + Tailscale（手機與電腦同帳號）。電腦端免 Python，雙擊 exe 即可。
+
+---
+
+<div align="center">
+
+© 2026 Champion All Rights Reserved.<br>
+網頁設計：Champion AI
+
+</div>
